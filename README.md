@@ -37,8 +37,10 @@ window.SUBJECT_DATA['mi-asignatura'] = {
       "tag": "",                        // etiqueta opcional
       "q": "Texto de la pregunta",
       "options": ["Opción A", "Opción B", "Opción C", "Opción D"],
-      "answer": 0,                      // posición de la correcta, empezando en 0
-      "exp": "Explicación que aparece al responder"
+      "answer": 0,                      // posición de la correcta, empezando en 0; [1, 3] si hay varias correctas
+      "exp": "Explicación que aparece al responder",
+      "img": "img/carpeta/foto.jpg"     // opcional: imagen que acompaña a la pregunta
+      // "type": "vf"                    // opcional: verdadero/falso (opciones sin barajar)
     }
   ],
   "summaries": [

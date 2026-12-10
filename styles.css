@@ -146,6 +146,11 @@ h3 { font-size: 16px; margin: 18px 0 8px; color: var(--muted); text-transform: u
 .opt.wrong { border-color: var(--bad); background: var(--bad-bg); }
 .opt.wrong .l { background: var(--bad); color: #fff; }
 .opt.dim { opacity: .55; }
+.opt.sel { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.opt.sel .l { background: var(--accent); color: #fff; }
+.multi-hint { font-size: 14px; font-weight: 600; color: var(--accent); margin: -4px 0 12px; }
+.qimg { display: block; margin: 0 0 14px; border-radius: 12px; overflow: hidden; border: 1px solid var(--line, rgba(127,127,127,.25)); background: #fff; }
+.qimg img { display: block; width: 100%; height: auto; max-height: 55vh; object-fit: contain; }
 .explain { margin-top: 16px; border-left: 5px solid var(--ok); animation: pop .2s ease-out; }
 .explain.bad { border-left-color: var(--bad); }
 .explain .verdict { font-weight: 700; margin-bottom: 6px; }

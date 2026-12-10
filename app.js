@@ -2,7 +2,7 @@
   'use strict';
 
   // Orden en que aparecen las asignaturas en la portada.
-  const ORDER = ['didactica', 'organizacion', 'sociologia', 'psicologia'];
+  const ORDER = ['didactica', 'organizacion', 'sociologia', 'psicologia', 'tecnologias'];
   const DATA = window.SUBJECT_DATA || {};
   const SUBJECTS = ORDER.filter(id => DATA[id]).concat(Object.keys(DATA).filter(id => !ORDER.includes(id))).map(id => DATA[id]);
 
@@ -254,6 +254,8 @@
     const { q, order } = quiz.items[quiz.i];
     const ans = quiz.answers[quiz.i];
     const correctCount = quiz.answers.filter(a => a && a.ok).length;
+    const multi = Array.isArray(q.answer);
+    const isRight = oi => multi ? q.answer.includes(oi) : oi === q.answer;
 
     setTop(s.name, {
       back: () => { if (quiz.answers.length === 0 || confirm('¿Salir del test? Se perderá el test en curso.')) { quiz = null; go(`#/s/${s.id}`); } },
@@ -265,6 +267,8 @@
       <div class="progress"><i style="width:${(quiz.i / n) * 100}%"></i></div>
       <div class="qhead"><span>Pregunta ${quiz.i + 1} de ${n}</span>${q.tag ? `<span class="tag">${esc(q.tag)}</span>` : `<span class="tag">${esc(q.section)}</span>`}</div>
       <div class="question">${esc(q.q)}</div>
+      ${multi ? '<div class="multi-hint">Varias respuestas correctas: marca todas y pulsa «Comprobar».</div>' : ''}
+      ${q.img ? `<a class="qimg" href="${esc(q.img)}" target="_blank" rel="noopener"><img src="${esc(q.img)}" alt="Imagen de la pregunta" loading="lazy"></a>` : ''}
       <div class="options${q.type === 'vf' ? ' vf' : ''}">${order.map((oi, k) =>
         `<button class="opt" data-oi="${oi}"><span class="l">${q.type === 'vf' ? q.options[oi][0] : LETTERS[k]}</span><span>${esc(q.options[oi])}</span></button>`).join('')}</div>
       <div id="exp"></div>`;
@@ -272,35 +276,53 @@
 
     const buttons = [...app.querySelectorAll('.opt')];
     const showAnswer = (chosen) => {
-      const ok = chosen === q.answer;
+      const picked = [].concat(chosen);
+      const ok = isCorrect(q, chosen);
       buttons.forEach(b => {
         const oi = +b.dataset.oi;
         b.disabled = true;
-        if (oi === q.answer) b.classList.add('correct');
-        else if (oi === chosen) b.classList.add('wrong');
+        b.classList.remove('sel');
+        if (isRight(oi)) b.classList.add('correct');
+        else if (picked.includes(oi)) b.classList.add('wrong');
         else b.classList.add('dim');
       });
       app.querySelector('#exp').innerHTML = `<div class="card explain ${ok ? 'good' : 'bad'}">
         <div class="verdict">${ok ? '¡Correcto!' : 'Incorrecto'}</div>
-        ${ok ? '' : `<div style="margin-bottom:6px"><b>Respuesta correcta:</b> ${esc(q.options[q.answer])}</div>`}
+        ${ok ? '' : `<div style="margin-bottom:6px"><b>Respuesta correcta:</b> ${esc(answerText(q))}</div>`}
         ${q.exp ? `<div>${esc(q.exp)}</div>` : ''}</div>`;
       const last = quiz.i === n - 1;
       const bar = bottomBar(`<button class="btn" id="next">${last ? 'Ver resultado' : 'Siguiente'}</button>`);
       bar.querySelector('#next').onclick = next;
       topRight.textContent = `✓ ${quiz.answers.filter(a => a && a.ok).length}/${quiz.answers.length}`;
-      if (!ok) setTimeout(() => app.querySelector('#exp').scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 50);
+      if (!ok) setTimeout(() => app.querySelector('#exp')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 50);
     };
 
     if (ans) { showAnswer(ans.chosen); return; }
-    bottomBar(null);
-    buttons.forEach(b => b.onclick = () => {
-      const chosen = +b.dataset.oi;
-      const ok = chosen === q.answer;
+    const commit = (chosen) => {
+      const ok = isCorrect(q, chosen);
       quiz.answers[quiz.i] = { chosen, ok };
       record(q.id, ok);
       showAnswer(chosen);
-    });
+    };
+    if (multi) {
+      const bar = bottomBar(`<button class="btn" id="check" disabled>Comprobar</button>`);
+      const check = bar.querySelector('#check');
+      buttons.forEach(b => b.onclick = () => {
+        b.classList.toggle('sel');
+        check.disabled = !app.querySelector('.opt.sel');
+      });
+      check.onclick = () => commit(buttons.filter(b => b.classList.contains('sel')).map(b => +b.dataset.oi));
+      return;
+    }
+    bottomBar(null);
+    buttons.forEach(b => b.onclick = () => commit(+b.dataset.oi));
   }
+  function isCorrect(q, chosen) {
+    if (!Array.isArray(q.answer)) return chosen === q.answer;
+    const c = [].concat(chosen);
+    return c.length === q.answer.length && q.answer.every(a => c.includes(a));
+  }
+  function answerText(q) { return [].concat(q.answer).map(i => q.options[i]).join(' · '); }
   function next() { quiz.i++; renderQuiz(); }
 
   function renderResults() {
@@ -322,9 +344,9 @@
       ${wrong.length ? `<h3>Preguntas falladas (${wrong.length})</h3>` + wrong.map(x => `
         <div class="card review-item">
           <div class="q">${esc(x.q.q)}</div>
-          <div class="yours">✗ Tu respuesta: ${esc(x.q.options[x.a.chosen])}</div>
-          <div class="a">✓ ${esc(x.q.options[x.q.answer])}</div>
-          <div class="muted small">${esc(x.q.exp)}</div>
+          <div class="yours">✗ Tu respuesta: ${esc([].concat(x.a.chosen).map(i => x.q.options[i]).join(' · '))}</div>
+          <div class="a">✓ ${esc(answerText(x.q))}</div>
+          ${x.q.exp ? `<div class="muted small">${esc(x.q.exp)}</div>` : ''}
         </div>`).join('') : ''}
     </div>`;
     window.scrollTo(0, 0);
@@ -344,6 +366,7 @@
     if (vf) vf.click();
     else if (opts.length && (n >= 1 && n <= opts.length)) opts[n - 1].click();
     else if (opts.length && letter >= 0 && letter < opts.length && e.key.length === 1) opts[letter].click();
+    else if (e.key === 'Enter' && document.getElementById('check') && !document.getElementById('check').disabled) document.getElementById('check').click();
     else if ((e.key === 'Enter' || e.key === 'ArrowRight') && document.getElementById('next')) document.getElementById('next').click();
   });
 
