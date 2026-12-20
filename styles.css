@@ -177,6 +177,12 @@ h3 { font-size: 16px; margin: 18px 0 8px; color: var(--muted); text-transform: u
 .summary .body p { margin: 10px 0; }
 .summary .body ul { margin: 6px 0; padding-left: 22px; }
 .summary .body li { margin: 3px 0; }
+.summary .body details.qa { box-shadow: none; border-radius: 12px; margin: 10px 0 0; background: var(--bg, transparent); }
+.summary .body details.qa > summary { padding: 12px 14px; font-weight: 600; font-size: 15px; }
+.summary .body details.qa .ans { padding: 0 14px 12px; line-height: 1.55; }
+.summary .body details.qa.exam { border-color: var(--accent); }
+.summary .body .star { display: inline-block; font-size: 12px; font-weight: 700; color: #fff; background: var(--accent); border-radius: 6px; padding: 1px 7px; margin-right: 6px; vertical-align: 1px; }
+.summary .body .note { border-left: 4px solid var(--accent); padding: 8px 12px; background: color-mix(in srgb, var(--accent) 8%, transparent); border-radius: 8px; }
 .summary .body h3 { text-transform: none; letter-spacing: 0; color: var(--text); font-size: 17px; }
 .table-wrap { overflow-x: auto; margin: 10px 0; -webkit-overflow-scrolling: touch; }
 table { border-collapse: collapse; font-size: 14px; min-width: 520px; }

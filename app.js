@@ -192,7 +192,7 @@
     </div>`;
     app.querySelector('[data-tab]').onclick = () => go(`#/s/${s.id}`);
     const originals = s.summaries.map(x => x.html);
-    const details = [...app.querySelectorAll('details')];
+    const details = [...app.querySelectorAll('#secs > details')];
     app.querySelector('#q').oninput = e => {
       const term = e.target.value.trim();
       let any = false;
@@ -202,7 +202,10 @@
         if (!term) { d.hidden = false; return; }
         const hit = highlight(body, term);
         d.hidden = !hit && !s.summaries[i].title.toLowerCase().includes(term.toLowerCase());
-        if (hit) d.open = true;
+        if (hit) {
+          d.open = true;
+          body.querySelectorAll('details').forEach(x => { if (x.querySelector('mark')) x.open = true; });
+        }
         any = any || !d.hidden;
       });
       app.querySelector('#noRes').hidden = !term || any;
