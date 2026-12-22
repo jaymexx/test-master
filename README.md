@@ -6,7 +6,7 @@ App web sencilla para practicar los exámenes tipo test del Máster de Formació
 - Las preguntas (y las opciones) salen en orden aleatorio cada vez.
 - Al responder aparece la explicación.
 - Guarda tu progreso en el dispositivo y te deja repasar solo las que has fallado.
-- Sección de resumen (Organización Educativa y Sociología), con buscador.
+- Sección de resumen en varias asignaturas, con buscador. En Didáctica General incluye lo que la profesora dijo del examen.
 - Pensada para el móvil y la tablet. No necesita instalar nada.
 
 ## Publicarla en GitHub Pages

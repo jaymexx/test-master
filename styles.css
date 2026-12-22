@@ -195,3 +195,9 @@ mark { background: #fde68a; color: #000; border-radius: 3px; }
   main { padding-top: 24px; }
   .question { font-size: 21px; }
 }
+/* Tablas que caben enteras en el móvil, sin desplazarlas de lado */
+.table-wrap.fit table { min-width: 0; width: 100%; }
+@media (max-width: 600px) {
+  .table-wrap.fit table { font-size: 12.5px; }
+  .table-wrap.fit th, .table-wrap.fit td { padding: 6px; overflow-wrap: break-word; hyphens: auto; }
+}

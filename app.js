@@ -114,6 +114,10 @@
     const secs = sectionsOf(s);
     const pr = prefs[s.id] = Object.assign({ sections: secs.map(x => x[0]), count: 20, onlyWrong: false, shuffleOpts: true }, prefs[s.id]);
     pr.sections = pr.sections.filter(x => secs.some(y => y[0] === x));
+    // Los temas añadidos después de la última visita aparecen ya activados.
+    const known = pr.known || secs.map(x => x[0]).filter(x => !/Clases:/.test(x));
+    secs.forEach(([name]) => { if (!known.includes(name) && !pr.sections.includes(name)) pr.sections.push(name); });
+    pr.known = secs.map(x => x[0]);
     if (!pr.sections.length) pr.sections = secs.map(x => x[0]);
 
     const tabs = s.summaries.length ? `<div class="tabs"><button class="on">Test</button><button data-tab="resumen">Resumen</button></div>` : '';
