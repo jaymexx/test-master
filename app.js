@@ -2,7 +2,7 @@
   'use strict';
 
   // Orden en que aparecen las asignaturas en la portada.
-  const ORDER = ['didactica', 'organizacion', 'sociologia', 'psicologia', 'tecnologias'];
+  const ORDER = ['didactica', 'organizacion', 'sociologia', 'psicologia', 'tecnologias', 'didtec'];
   const DATA = window.SUBJECT_DATA || {};
   const SUBJECTS = ORDER.filter(id => DATA[id]).concat(Object.keys(DATA).filter(id => !ORDER.includes(id))).map(id => DATA[id]);
 
