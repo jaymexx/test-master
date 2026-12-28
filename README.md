@@ -7,6 +7,7 @@ App web sencilla para practicar los exámenes tipo test del Máster de Formació
 - Al responder aparece la explicación.
 - Guarda tu progreso en el dispositivo y te deja repasar solo las que has fallado.
 - Sección de resumen en varias asignaturas, con buscador. En Didáctica General incluye lo que la profesora dijo del examen.
+- En Psicología, sección «Caso práctico»: método, casos probables (inventados) y respuestas cortas.
 - Pensada para el móvil y la tablet. No necesita instalar nada.
 
 ## Publicarla en GitHub Pages

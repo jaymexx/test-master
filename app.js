@@ -84,7 +84,7 @@
         <span class="ico">${s.icon}</span>
         <span style="flex:1;min-width:0">
           <div class="name">${esc(s.name)}</div>
-          <div class="meta">${st.total} preguntas · ${pct}% dominado${s.summaries.length ? ' · con resumen' : ''}</div>
+          <div class="meta">${st.total} preguntas · ${pct}% dominado${s.summaries.length ? ` · con ${(s.summaryTab || 'Resumen').toLowerCase()}` : ''}</div>
           <div class="bar"><i style="width:${pct}%"></i></div>
         </span>
         <span class="chev">›</span>
@@ -120,7 +120,7 @@
     pr.known = secs.map(x => x[0]);
     if (!pr.sections.length) pr.sections = secs.map(x => x[0]);
 
-    const tabs = s.summaries.length ? `<div class="tabs"><button class="on">Test</button><button data-tab="resumen">Resumen</button></div>` : '';
+    const tabs = s.summaries.length ? `<div class="tabs"><button class="on">Test</button><button data-tab="resumen">${s.summaryTab || 'Resumen'}</button></div>` : '';
     const counts = [10, 20, 30, 0];
 
     app.innerHTML = `<div class="stack">
@@ -188,8 +188,8 @@
   function renderSummary(s) {
     bottomBar(null);
     app.innerHTML = `<div class="stack summary">
-      <div class="tabs"><button data-tab="test">Test</button><button class="on">Resumen</button></div>
-      <input class="search" id="q" type="search" placeholder="Buscar en el resumen…" autocomplete="off">
+      <div class="tabs"><button data-tab="test">Test</button><button class="on">${s.summaryTab || 'Resumen'}</button></div>
+      <input class="search" id="q" type="search" placeholder="Buscar…" autocomplete="off">
       <div id="secs">${s.summaries.map((x, i) => `<details ${i === 0 && s.summaries.length < 3 ? 'open' : ''}>
         <summary>${esc(x.title)}</summary><div class="body">${x.html}</div></details>`).join('')}</div>
       <p class="muted small" id="noRes" hidden>No hay coincidencias.</p>
