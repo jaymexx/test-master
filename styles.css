@@ -172,7 +172,7 @@ h3 { font-size: 16px; margin: 18px 0 8px; color: var(--muted); text-transform: u
 .summary summary { padding: 14px 16px; font-weight: 650; cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 10px; }
 .summary summary::-webkit-details-marker { display: none; }
 .summary summary::after { content: "＋"; color: var(--muted); }
-.summary details[open] summary::after { content: "－"; }
+.summary details[open] > summary::after { content: "－"; }
 .summary .body { padding: 0 16px 14px; font-size: 16px; }
 .summary .body p { margin: 10px 0; }
 .summary .body ul { margin: 6px 0; padding-left: 22px; }
